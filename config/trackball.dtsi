@@ -1,0 +1,17 @@
+/* Crosses46 dual trackballs. Included by crosses.keymap.
+ * The shield keeps the original left 600 CPI / scroll 1:2 and right 800 CPI.
+ * Both listener nodes exist on both halves, but only the right central enables
+ * them. Apply the horizontal inversion to the received LEFT scroll stream.
+ * Do not guard devicetree overrides with CONFIG_SHIELD_*: those Kconfig
+ * symbols are resolved after the devicetree preprocessing stage.
+ */
+#include <dt-bindings/zmk/input_transform.h>
+
+&trackball_peripheral_listener {
+    input-processors = <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
+};
+
+/* Keep the right cursor's original report limiter and movement direction. */
+&trackball_central_listener {
+    input-processors = <&zip_ble_report_rate_limit>;
+};
